@@ -47,9 +47,15 @@
   }
 
   D.analyzeZip = async function (file, onProgress) {
-    const zip = await JSZip.loadAsync(file, {
-      decodeFileName: (bytes) => new TextDecoder('utf-8').decode(bytes)
-    });
+    /* read to a buffer first: a File whose backing blob is still being
+       staged can throw NotFoundError on the first read, so retry */
+    let buf = null;
+    for (let attempt = 0; attempt < 3 && !buf; attempt++) {
+      try { buf = await file.arrayBuffer(); }
+      catch (e) { await new Promise(r => setTimeout(r, 200)); }
+    }
+    if (!buf) throw new Error('مش قادرين نقرا الملف — جرب ترفعه تاني');
+    const zip = await JSZip.loadAsync(buf);
     const entries = [];
     zip.forEach((path, entry) => { if (!entry.dir) entries.push(entry); });
 
