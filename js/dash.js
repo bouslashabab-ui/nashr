@@ -759,7 +759,8 @@ A       @                   185.199.111.153</div>
       } catch (e) {
         r.innerHTML = '<div class="alert err">فشل الاتصال: ' + esc(e.message) + '</div>';
       }
-      nav('#/app/settings');
+      const chip = document.querySelector('.panel-head .chip');
+      if (chip && s.github.token) { chip.className = 'chip ok'; chip.textContent = 'متوصل'; }
     });
 
     U.$('#testGh').addEventListener('click', async () => {
