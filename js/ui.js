@@ -32,10 +32,12 @@
 
   U.bytes = (n) => {
     if (!n && n !== 0) return '—';
-    if (n < 1024) return n + ' B';
-    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
-    if (n < 1073741824) return (n / 1048576).toFixed(2) + ' MB';
-    return (n / 1073741824).toFixed(2) + ' GB';
+    let v;
+    if (n < 1024) v = n + ' B';
+    else if (n < 1048576) v = (n / 1024).toFixed(1) + ' KB';
+    else if (n < 1073741824) v = (n / 1048576).toFixed(2) + ' MB';
+    else v = (n / 1073741824).toFixed(2) + ' GB';
+    return '\u2066' + v + '\u2069';
   };
 
   U.ago = (iso) => {
@@ -52,9 +54,11 @@
 
   U.dur = (ms) => {
     if (!ms && ms !== 0) return '—';
-    if (ms < 1000) return ms + 'ms';
-    if (ms < 60000) return (ms / 1000).toFixed(1) + 's';
-    return Math.floor(ms / 60000) + 'm ' + Math.round((ms % 60000) / 1000) + 's';
+    let v;
+    if (ms < 1000) v = ms + 'ms';
+    else if (ms < 60000) v = (ms / 1000).toFixed(1) + 's';
+    else v = Math.floor(ms / 60000) + 'm ' + Math.round((ms % 60000) / 1000) + 's';
+    return '\u2066' + v + '\u2069';
   };
 
   U.slugify = (s) => String(s || '')
